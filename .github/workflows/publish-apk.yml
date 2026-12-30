@@ -17,7 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fL --retry 8 --retry-delay 3 --connect-timeout 20 -o banyibu-v0.5.44.apk https://banyibu-static.pages.dev/app-update/banyibu-v0.5.44.apk
-          echo "da31c63c319d6241fbecced1c26ae6f2bd66b85adf2dcb1c1b9532c1802d1dbd  banyibu-v0.5.44.apk" | sha256sum -c -
+          echo "3032d063b1c4bd87bdfba5a5f1a0260c5d025bde17ca53cab1dc377d8437072c  banyibu-v0.5.44.apk" | sha256sum -c -
       - name: Split into 24 parts and write update/latest.json
         run: |
           set -euo pipefail
