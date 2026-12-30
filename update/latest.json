@@ -1,0 +1,106 @@
+{
+  "versionCode": 52,
+  "versionName": "0.5.44",
+  "apkUrl": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.apk",
+  "parts": [
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part01.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part02.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part03.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part04.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part05.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part06.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part07.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part08.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part09.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part10.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part11.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part12.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part13.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part14.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part15.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part16.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part17.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part18.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part19.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part20.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part21.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part22.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part23.bin",
+      "size": 312935
+    },
+    {
+      "url": "https://github.com/qyxy-0912/banyibu-release/releases/download/v0.5.44/banyibu-v0.5.44.part24.bin",
+      "size": 312933
+    }
+  ],
+  "sha256": "da31c63c319d6241fbecced1c26ae6f2bd66b85adf2dcb1c1b9532c1802d1dbd",
+  "size": 7510438,
+  "notes": "新增在线自动检查更新：Wi-Fi 或流量下都会自动检查，发现新版本可立即安装或暂不更新；新增大字更新提示、常用地址重新定位、问题反馈可附带最近一次崩溃。"
+}
