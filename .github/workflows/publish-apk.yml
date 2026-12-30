@@ -1,0 +1,67 @@
+name: publish-apk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch APK and verify SHA-256
+        run: |
+          set -euo pipefail
+          curl -fL --retry 8 --retry-delay 3 --connect-timeout 20 -o banyibu-v0.5.44.apk https://banyibu-static.pages.dev/app-update/banyibu-v0.5.44.apk
+          echo "da31c63c319d6241fbecced1c26ae6f2bd66b85adf2dcb1c1b9532c1802d1dbd  banyibu-v0.5.44.apk" | sha256sum -c -
+      - name: Split into 24 parts and write update/latest.json
+        run: |
+          set -euo pipefail
+          mkdir -p parts update
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          apk = pathlib.Path('banyibu-v0.5.44.apk')
+          data = apk.read_bytes()
+          n = 24
+          base = (len(data) + n - 1) // n
+          tag = 'v0.5.44'
+          base_url = f'https://github.com/qyxy-0912/banyibu-release/releases/download/{tag}/'
+          parts = []
+          for i in range(n):
+              start = i * base
+              end = len(data) if i == n - 1 else min(len(data), start + base)
+              chunk = data[start:end]
+              name = f'banyibu-v0.5.44.part{i+1:02d}.bin'
+              pathlib.Path('parts', name).write_bytes(chunk)
+              parts.append({'url': base_url + name, 'size': len(chunk)})
+          manifest = {
+              'versionCode': 52,
+              'versionName': '0.5.44',
+              'apkUrl': base_url + 'banyibu-v0.5.44.apk',
+              'parts': parts,
+              'sha256': hashlib.sha256(data).hexdigest(),
+              'size': len(data),
+              'notes': '新增在线自动检查更新：Wi-Fi 或流量下都会自动检查，发现新版本可立即安装或暂不更新；新增大字更新提示、常用地址重新定位、问题反馈可附带最近一次崩溃。',
+          }
+          pathlib.Path('update/latest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps({'parts': len(parts), 'size': len(data), 'sha256': manifest['sha256']}, ensure_ascii=False))
+          PY
+      - name: Publish GitHub release with APK and parts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view v0.5.44 >/dev/null 2>&1 || gh release create v0.5.44 --title "伴一步 v0.5.44" --notes "伴一步 Android v0.5.44 安装包（含分片下载）；源包由 banyibu-static.pages.dev 拉取并校验 SHA-256。"
+          gh release upload v0.5.44 banyibu-v0.5.44.apk parts/*.bin --clobber
+      - name: Commit latest.json
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add update/latest.json
+          git commit -m "Update update/latest.json for v0.5.44 [skip ci]" || true
+          git push
